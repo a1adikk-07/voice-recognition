@@ -3,16 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/styles.css">
     <title>Voice</title>
 </head>
 <body>
     <h1 class="title">Voice recognition</h1>
-    <button class="start-btn" type="button">Start</button>
-    <button class="stop-btn" type="button">Stop</button>
-    <p>Your text: </p>
-    <div class="fortxt-div"></div>
-    <p>Status: </p>
-    <div class="formsg-div"></div>
+    <div class="text-and-stats-div">
+        <p class="sec-title ttl">Your text: </p>
+        <div class="text-div">
+            <p class="fortxt-div"></p>
+        </div>
+
+        <div class="main-status-div">
+            <p class="sec-title ttl">Status: </p>
+            <div class="status-div">
+                <p class="formsg-div"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="btns-div">
+        <button class="start-btn btns" type="button">Start</button>
+        <button class="stop-btn btns" type="button">Stop</button>
+    </div>
+
 
     <script src="./scripsts/script.js" defer></script>
 </body>

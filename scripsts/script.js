@@ -3,17 +3,30 @@ const stopBtn = document.querySelector(".stop-btn");
 const text = document.querySelector(".fortxt-div");
 const message = document.querySelector(".formsg-div");
 
+let isStoppedByUser = false;
+let finalText = '';
+
 if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
     const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
 
     recognition.lang = 'ru-RU';
-    recognition.interimResults = false;
+    recognition.interimResults = true;
     recognition.continuous = true;
-    // recognition.maxAlternatives = 1;
+    recognition.maxAlternatives = 1;
 
     recognition.onresult = (event) => {
-        const transcript = event.results[event.results.length - 1][0].transcript;
-        text.textContent += transcript + ' ';
+        let iText = '';
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+
+            if (event.results[i].isFinal) {
+                finalText += transcript + ' ';
+            } else {
+                iText += transcript;
+            }
+        }
+        text.textContent = finalText + iText;
     };
 
     recognition.onerror = (event) => {
@@ -26,7 +39,11 @@ if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
         if (!isStoppedByUser) {
             recognition.start();
         } else {
-           text.textContent += '.';
+            if (finalText != '') {
+                text.textContent += '';
+            } else {
+                text.textContent += '';
+            }
             message.textContent = '(Recognition stoped)';
             startBtn.disabled = false;
             stopBtn.disabled = true;
@@ -36,7 +53,8 @@ if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
     startBtn.addEventListener('click', () => {
         isStoppedByUser = false;
         recognition.start();
-        text.textContent = ':';
+        finalText = '';
+        text.textContent = '';
         message.textContent = '(Recognition started)';
         startBtn.disabled = true;
         stopBtn.disabled = false;
